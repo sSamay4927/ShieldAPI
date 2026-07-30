@@ -1,0 +1,19 @@
+config:
+  target: "http://127.0.0.1:3000"
+  phases:
+    - duration: 5
+      arrivalRate: 25
+      name: "Warm up"
+    - duration: 15
+      arrivalRate: 100
+      name: "Sustained concurrent load"
+  http:
+    timeout: 10
+    pool: 50
+scenarios:
+  - name: "Rate-limited gateway catalog endpoint"
+    flow:
+      - get:
+          url: "/gateway/v1/catalog"
+          headers:
+            X-API-Key: "artillery-user-{{ $randomNumber(1, 10000) }}"
